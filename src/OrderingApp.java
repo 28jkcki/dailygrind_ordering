@@ -23,8 +23,7 @@ public class OrderingApp {
             System.out.println("[1] <3 View Menu");
             System.out.println("[2] <3 Place an Order");
             System.out.println("[0] <3 Exit");
-            System.out.print("Choose an Option: ");
-            choice = sc.nextInt();
+            choice = readInt(sc, "Choose an Option: ");
 
             switch (choice) {
                 case 1 -> viewMenu(menu);
@@ -35,6 +34,19 @@ public class OrderingApp {
         } while (choice != 0);
 
         sc.close();
+    }
+
+    // Mangayo og number hangtod sakto ang gi-type sa user
+    static int readInt(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine().trim();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Oops! Numbers only please. <3");
+            }
+        }
     }
 
     static void viewMenu(MenuItem[] menu) {
@@ -60,7 +72,8 @@ public class OrderingApp {
         viewMenu(menu);
 
         while (true) {
-            System.out.print("\nWhat would you like to order today? <3 (Enter item code, or X if you're done!): ");            String code = sc.next();
+            System.out.print("\nWhat would you like to order today? <3 (Enter item code, or X if you're done!): ");
+            String code = sc.nextLine().trim();
 
             if (code.equalsIgnoreCase("X")) {
                 break;
@@ -68,10 +81,12 @@ public class OrderingApp {
 
             int index = findItem(menu, code);
             if (index == -1) {
-                System.out.println("Oops! We can't find that item :( Please try again! <3");                continue;
+                System.out.println("Oops! We can't find that item :( Please try again! <3");
+                continue;
             }
 
-            System.out.print("How many would you like? :DD ");            int qty = sc.nextInt();
+            int qty = readInt(sc, "How many would you like? :DD ");
+
             if (qty <= 0) {
                 System.out.println("Oops! Quantity must be at least 1.");
             } else if (qty > menu[index].getStock()) {
