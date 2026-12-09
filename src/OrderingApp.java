@@ -36,7 +36,7 @@ public class OrderingApp {
         sc.close();
     }
 
-    // Mangayo og number hangtod sakto ang gi-type sa user
+
     static int readInt(Scanner sc, String prompt) {
         while (true) {
             System.out.print(prompt);
