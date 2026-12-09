@@ -16,7 +16,8 @@ public class OrderingApp {
             new Pastry("P04", "Smores Cookie", 45.00, 2)
         };
 
-        System.out.println("Welcome to The Daily Grind! :DD ");
+        System.out.println("<3 Good days start with great coffee.");
+        System.out.println("Welcome to The Daily Grind! =^w^= :3 ");
 
         do {
             System.out.println("\nThe Daily Grind Stall !!");
@@ -50,7 +51,7 @@ public class OrderingApp {
     }
 
     static void viewMenu(MenuItem[] menu) {
-        System.out.println("\nTHE DAILY GRIND MENU");
+        System.out.println("\nTHE DAILY GRIND MENU =^w^=");
         for (MenuItem item : menu) {
             item.displayInfo();
         }
